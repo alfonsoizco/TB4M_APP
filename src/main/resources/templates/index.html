@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thunderbird - Generador de personajes</title>
+</head>
+
+<body>
+
+    <h1>THUNDERBIRD: EL 4.º MUNDO</h1>
+    <h2>Generador de personajes</h2>
+
+    <form th:action="@{/personajes}"
+          th:object="${personajeForm}"
+          method="post">
+
+        <fieldset>
+            <legend>Identidad</legend>
+
+            <label for="nombre">Nombre del personaje:</label>
+            <input type="text"
+                   id="nombre"
+                   th:field="*{nombre}"
+                   required>
+        </fieldset>
+
+        <fieldset>
+            <legend>Características C.A.R.S.</legend>
+
+            <label for="fisico">Físico (FIS):</label>
+            <input type="number"
+                   id="fisico"
+                   th:field="*{fisico}"
+                   min="1"
+                   max="15"
+                   required>
+
+            <br><br>
+
+            <label for="psiquico">Psíquico (PSI):</label>
+            <input type="number"
+                   id="psiquico"
+                   th:field="*{psiquico}"
+                   min="1"
+                   max="15"
+                   required>
+
+            <br><br>
+
+            <label for="poder">Poder (POD):</label>
+            <input type="number"
+                   id="poder"
+                   th:field="*{poder}"
+                   min="0"
+                   max="15"
+                   required>
+        </fieldset>
+
+        <fieldset>
+            <legend>Poderes especiales</legend>
+
+            <label>
+                <input type="checkbox"
+                       th:field="*{conPoderes}">
+                Este personaje tiene poderes.
+            </label>
+        </fieldset>
+
+        <br>
+
+        <button type="submit">Crear personaje</button>
+
+    </form>
+
+</body>
+</html>
