@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ficha de personaje</title>
+</head>
+
+<body>
+
+    <h1>THUNDERBIRD: EL 4.º MUNDO</h1>
+    <h2>Ficha de personaje</h2>
+
+    <h3 th:text="${personaje.nombre}"></h3>
+
+    <h3>Características C.A.R.S.</h3>
+
+    <ul>
+        <li>Físico:
+            <span th:text="${personaje.fisico}"></span>
+        </li>
+
+        <li>Psíquico:
+            <span th:text="${personaje.psiquico}"></span>
+        </li>
+
+        <li>Poder:
+            <span th:text="${personaje.poder}"></span>
+        </li>
+    </ul>
+
+    <h3>Valores calculados</h3>
+
+    <ul>
+        <li>Ataque base: <span th:text="${ataque}"></span></li>
+        <li>Defensa base: <span th:text="${defensa}"></span></li>
+        <li>Movimiento: <span th:text="${movimiento}"></span></li>
+        <li>Puntos de Poder: <span th:text="${puntosPoder}"></span></li>
+    </ul>
+
+    <a th:href="@{/}">Crear otro personaje</a>
+
+</body>
+</html>

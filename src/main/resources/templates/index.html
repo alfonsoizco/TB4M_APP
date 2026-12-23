@@ -11,6 +11,11 @@
 
     <h1>THUNDERBIRD: EL 4.º MUNDO</h1>
     <h2>Generador de personajes</h2>
+    
+    <p th:if="${error}"
+       th:text="${error}"
+       style="color: red;">
+    </p>
 
     <form th:action="@{/personajes}"
           th:object="${personajeForm}"
