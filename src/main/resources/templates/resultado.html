@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 
@@ -11,31 +12,67 @@
     <h1>THUNDERBIRD: EL 4.º MUNDO</h1>
     <h2>Ficha de personaje</h2>
 
-    <h3 th:text="${personaje.nombre}"></h3>
+    <h3 th:text="${resultado.personaje.nombre}"></h3>
 
-    <h3>Características C.A.R.S.</h3>
+    <h3>1. Características C.A.R.S.</h3>
 
     <ul>
         <li>Físico:
-            <span th:text="${personaje.fisico}"></span>
+            <span th:text="${resultado.personaje.fisico}"></span>
         </li>
 
         <li>Psíquico:
-            <span th:text="${personaje.psiquico}"></span>
+            <span th:text="${resultado.personaje.psiquico}"></span>
         </li>
 
         <li>Poder:
-            <span th:text="${personaje.poder}"></span>
+            <span th:text="${resultado.personaje.poder}"></span>
         </li>
     </ul>
 
-    <h3>Valores calculados</h3>
+    <h3>2. Valores calculados C.A.R.S.</h3>
 
     <ul>
-        <li>Ataque base: <span th:text="${ataque}"></span></li>
-        <li>Defensa base: <span th:text="${defensa}"></span></li>
-        <li>Movimiento: <span th:text="${movimiento}"></span></li>
-        <li>Puntos de Poder: <span th:text="${puntosPoder}"></span></li>
+        <li>Ataque base: <span th:text="${resultado.ataque}"></span></li>
+        <li>Defensa base: <span th:text="${resultado.defensa}"></span></li>
+        <li>Movimiento: <span th:text="${resultado.movimiento}"></span></li>
+        <li>Puntos de Poder: <span th:text="${resultado.puntosPoder}"></span></li>
+    </ul>
+
+    <h3>3. Combate y habilidades</h3>
+
+    <ul>
+        <li>Bonificación de Combate (BC):
+            <span th:text="${resultado.bonificacionCombate}"></span>
+        </li>
+
+        <li>Habilidades de Acción Física (HAF):
+            <span th:text="${resultado.habilidadesAccionFisica}"></span>
+        </li>
+
+        <li>Dado de Daño Físico (DDF):
+            <span th:text="${resultado.dadoDanioFisico}"></span>
+        </li>
+
+        <li>Habilidades de Acción Psíquica (HAP):
+            <span th:text="${resultado.habilidadesAccionPsiquica}"></span>
+        </li>
+    </ul>
+
+    <h3>4. Aspectos</h3>
+
+    <ul>
+        <li>Aspectos positivos:
+            <span th:text="${resultado.aspectosPositivos}"></span>
+        </li>
+
+        <li>Aspectos negativos:
+            <span th:text="${resultado.aspectosNegativos}"></span>
+        </li>
+
+        <li>Aspectos neutros:
+            <span th:text="${resultado.aspectosNeutros}"></span>
+        </li>
     </ul>
 
     <a th:href="@{/}">Crear otro personaje</a>

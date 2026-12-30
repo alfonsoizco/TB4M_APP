@@ -1,3 +1,4 @@
+
 package com.thunderbird.generadorpjs.controller;
 
 import org.springframework.stereotype.Controller;
@@ -7,6 +8,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import com.thunderbird.generadorpjs.dto.PersonajeForm;
+import com.thunderbird.generadorpjs.dto.ResultadoPersonaje;
 import com.thunderbird.generadorpjs.model.Personaje;
 import com.thunderbird.generadorpjs.service.CalculadoraCars;
 
@@ -22,12 +24,10 @@ public class InicioController {
     // Mostrar el formulario
     @GetMapping("/")
     public String inicio(Model model) {
-
         model.addAttribute("personajeForm", new PersonajeForm());
-
         return "index";
     }
-
+    
     // Recibir y procesar el formulario
     @PostMapping("/personajes")
     public String crearPersonaje(
@@ -40,23 +40,13 @@ public class InicioController {
                     formulario.getNombre(),
                     formulario.getFisico(),
                     formulario.getPsiquico(),
-                    formulario.getPoder(),
-                    formulario.isConPoderes()
+                    formulario.getPoder()
             );
 
-            model.addAttribute("personaje", personaje);
+            ResultadoPersonaje resultado =
+                    calculadora.calcularResultados(personaje);
 
-            model.addAttribute("ataque",
-                    calculadora.calcularAtaqueBase(personaje));
-
-            model.addAttribute("defensa",
-                    calculadora.calcularDefensaBase(personaje));
-
-            model.addAttribute("movimiento",
-                    calculadora.calcularMovimiento(personaje));
-
-            model.addAttribute("puntosPoder",
-                    calculadora.calcularPuntosPoder(personaje));
+            model.addAttribute("resultado", resultado);
 
             return "resultado";
 
@@ -67,4 +57,5 @@ public class InicioController {
             return "index";
         }
     }
+
 }

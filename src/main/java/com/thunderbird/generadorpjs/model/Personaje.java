@@ -8,12 +8,10 @@ public class Personaje {
     private final int fisico;
     private final int psiquico;
     private final int poder;
-    private final boolean conPoderes;
 
     // Constructor
     public Personaje(String nombre, int fisico,
-                     int psiquico, int poder,
-                     boolean conPoderes) {
+                     int psiquico, int poder) {
 
         // Validar nombre
         if (nombre == null || nombre.isBlank()) {
@@ -21,36 +19,19 @@ public class Personaje {
                 "El nombre es obligatorio");
         }
 
-        // Validar características
-        if (conPoderes) {
+        // Validar características de Thunderbird
+        if (fisico < 1 || fisico > 15 ||
+            psiquico < 1 || psiquico > 15 ||
+            poder < 0 || poder > 15) {
 
-            if (fisico < 1 || fisico > 15 ||
-                psiquico < 1 || psiquico > 15 ||
-                poder < 1 || poder > 15) {
+            throw new IllegalArgumentException(
+                "FIS y PSI deben estar entre 1 y 15, y POD entre 0 y 15");
+        }
 
-                throw new IllegalArgumentException(
-                    "Las características deben estar entre 1 y 15");
-            }
-
-            if (fisico + psiquico + poder != 13) {
-                throw new IllegalArgumentException(
-                    "La suma de FIS, PSI y POD debe ser 13");
-            }
-
-        } else {
-
-            if (fisico < 1 || fisico > 10 ||
-                psiquico < 1 || psiquico > 10 ||
-                poder != 0) {
-
-                throw new IllegalArgumentException(
-                    "Características no válidas para un juego sin poderes");
-            }
-
-            if (fisico + psiquico != 11) {
-                throw new IllegalArgumentException(
-                    "La suma de FIS y PSI debe ser 11");
-            }
+        // Validar distribución de puntos
+        if (fisico + psiquico + poder != 13) {
+            throw new IllegalArgumentException(
+                "La suma de FIS, PSI y POD debe ser 13");
         }
 
         // Asignar valores después de validar
@@ -58,7 +39,6 @@ public class Personaje {
         this.fisico = fisico;
         this.psiquico = psiquico;
         this.poder = poder;
-        this.conPoderes = conPoderes;
     }
 
     // Métodos de consulta (getters)
@@ -79,6 +59,6 @@ public class Personaje {
     }
 
     public boolean tienePoderes() {
-        return conPoderes;
+        return poder > 0;
     }
 }
